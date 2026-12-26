@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Payhip 5% + Stripe Fee & Digital Profit Calculator</title>
+  <meta name="description" content="Calculate Payhip 5% fee plus Stripe processing fees and net profit per digital product sale locally with zero signup.">
+  <style>
+:root{--bg:#0b1020;--card:#131a2e;--ink:#f1f5f9;--muted:#94a3b8;--accent:#14b8a6;--accent2:#f59e0b;--border:#24304d;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-weight:800;font-size:18px;letter-spacing:.3px;color:#fff}.badge{font-size:12px;background:#0f2930;color:#5eead4;border:1px solid #115e59;padding:3px 9px;border-radius:999px}
+main{max-width:1020px;margin:28px auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}
+h1{margin:0 0 8px;font-size:28px;line-height:1.2}p.lead{margin:0 0 18px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#0b1224;color:#fff;font-size:14px}
+textarea{min-height:130px;font-family:ui-monospace,Consolas,monospace}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;border:none;font-weight:700;cursor:pointer;font-size:14px}
+.btn-primary{background:var(--accent);color:#042f2e}.btn-pro{background:var(--accent2);color:#1f1300}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.kpi{background:#0b1224;border:1px solid var(--border);border-radius:10px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}.kpi strong{font-size:20px;color:#5eead4}
+.pro-bar{margin-top:18px;padding:14px;border-radius:10px;border:1px dashed var(--accent2);background:rgba(245,158,11,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal{background:var(--card);border:1px solid var(--accent2);border-radius:14px;max-width:460px;width:100%;padding:22px}
+footer{max-width:1020px;margin:24px auto 40px;padding:16px 18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.pill{display:block;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#0b1224;color:#e2e8f0;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:#0b1224;color:#cbd5e1;font-size:13px;cursor:pointer}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Payhip Free-Plan Fee & Profit Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web Browser (Offline Client-Side)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "description": "Calculate Payhip 5% fee plus Stripe processing fees and net profit per digital product sale locally with zero signup."}</script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">LocalKit</a>
+    <span class="badge">60+ Private Client-Side Tools · Zero File Uploads</span>
+  </header>
+  <main>
+    <div class="card">
+      <h1>Payhip Free-Plan Fee & Profit Calculator</h1>
+      <p class="lead">Calculate Payhip 5% fee plus Stripe processing fees and net profit per digital product sale locally with zero signup.</p>
+      
+<div class="grid">
+  <div><label>Selling Price (£)</label><input id="price" type="number" step="0.01" value="29.99" oninput="calc()"></div>
+  <div><label>Product / Delivery Cost (£)</label><input id="cogs" type="number" step="0.01" value="6.50" oninput="calc()"></div>
+  <div><label>Platform Fee (%)</label><input id="feepct" type="number" step="0.1" value="7.9" oninput="calc()"></div>
+  <div><label>Fixed Fee (£)</label><input id="feefix" type="number" step="0.01" value="0.25" oninput="calc()"></div>
+  <div><label>VAT / Sales Tax (%)</label><input id="vat" type="number" step="0.5" value="0.0" oninput="calc()"></div>
+  <div><label>Monthly Unit Target</label><input id="units" type="number" step="10" value="1000" oninput="calc()"></div>
+</div>
+<div class="kpis">
+  <div class="kpi"><small>Platform Fees</small><strong id="kFee">£0.00</strong></div>
+  <div class="kpi"><small>Net Profit / Order</small><strong id="kProfit">£0.00</strong></div>
+  <div class="kpi"><small>Net Margin</small><strong id="kMargin">0%</strong></div>
+  <div class="kpi"><small>Monthly Net Profit</small><strong id="kMonthly">£0.00</strong></div>
+</div>
+<script>
+function calc(){
+  const price=+document.getElementById('price').value||0, cogs=+document.getElementById('cogs').value||0;
+  const fp=+document.getElementById('feepct').value||0, ff=+document.getElementById('feefix').value||0;
+  const vat=+document.getElementById('vat').value||0, units=+document.getElementById('units').value||0;
+  const vatAmt = vat>0 ? price - (price/(1+vat/100)) : 0;
+  const fee = (price*fp/100)+ff;
+  const profit = price - vatAmt - fee - cogs;
+  const margin = price>0 ? (profit/price)*100 : 0;
+  document.getElementById('kFee').textContent = '£'+fee.toFixed(2);
+  document.getElementById('kProfit').textContent = '£'+profit.toFixed(2);
+  document.getElementById('kMargin').textContent = margin.toFixed(1)+'%';
+  document.getElementById('kMonthly').textContent = '£'+(profit*units).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+calc();
+</script>
+
+      
+<div class="pro-bar">
+  <div><strong>Need Bulk / Batch Mode (50+ files, clean branded export &amp; offline 60-tool desktop vault)?</strong><br><span style="color:#cbd5e1;font-size:13px;">One-off £3.99 Impulse Unlock or £19.99 All-60-Tools Lifetime Vault · Zero subscription.</span></div>
+  <button class="btn btn-pro" onclick="document.getElementById('proModal').style.display='flex'">Unlock Pro (£3.99)</button>
+</div>
+<div id="proModal" class="modal-bg" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <h2 style="margin:0 0 8px;font-size:20px;">LocalKit Pro — Instant Offline Unlock</h2>
+    <p style="color:#cbd5e1;font-size:14px;margin:0 0 14px;">Keep 100% of your data private on your own machine with unlimited batch processing, watermark-free exports, and all 60+ offline tools.</p>
+    <ul style="margin:0 0 16px;padding-left:18px;font-size:14px;color:#e2e8f0;">
+      <li><strong>Single Tool Pro Pack:</strong> £3.99 one-off</li>
+      <li><strong>All-60-Tools Lifetime Vault:</strong> £19.99 one-off (lifetime offline ZIP + updates)</li>
+    </ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn btn-pro" href="https://jte-stores.co.uk/collections/digital-downloads" target="_blank" rel="noopener">Get Pro Pack (£3.99)</a>
+      <button class="btn" style="background:#1e293b;color:#fff" onclick="document.getElementById('proModal').style.display='none'">Continue Free</button>
+    </div>
+  </div>
+</div>
+
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 12px;font-size:18px;">Related Offline Tools</h2>
+      <div class="links-grid"><a class="pill" href="./shopify-uk-fee-profit-calculator.html">Shopify UK Fee, VAT & Profit Calculator</a>
+<a class="pill" href="./shopify-us-fee-profit-calculator.html">Shopify US Fee & Profit Margin Calculator</a>
+<a class="pill" href="./etsy-uk-fee-profit-calculator.html">Etsy UK Seller Fee & Profit Calculator</a>
+<a class="pill" href="./etsy-us-fee-profit-calculator.html">Etsy US Seller Fee & Net Profit Calculator</a>
+<a class="pill" href="./tiktok-shop-uk-profit-calculator.html">TikTok Shop UK Fee & Affiliate Margin Calculator</a>
+<a class="pill" href="./tiktok-shop-us-profit-calculator.html">TikTok Shop US Commission & Profit Calculator</a>
+<a class="pill" href="./gumroad-fee-profit-calculator.html">Gumroad Fee & Net Payout Calculator</a>
+<a class="pill" href="./amazon-kdp-royalty-profit-calculator.html">Amazon KDP Royalty & Unit Profit Calculator</a>
+<a class="pill" href="./ebay-uk-seller-fee-calculator.html">eBay UK Business Fee & Margin Calculator</a>
+<a class="pill" href="./stripe-uk-card-fee-calculator.html">Stripe UK Processing Fee & Net Payout Calculator</a>
+<a class="pill" href="./paypal-uk-merchant-fee-calculator.html">PayPal UK Merchant Fee & Net Payout Calculator</a>
+<a class="pill" href="./break-even-roas-ad-calculator.html">Break-Even ROAS & E-Commerce Margin Calculator</a>
+<a class="pill" href="./saas-mrr-arr-growth-calculator.html">Micro-SaaS MRR & Net Subscription Profit Calculator</a>
+<a class="pill" href="./digital-product-100k-sales-planner.html">Digital Product Volume & Net Profit Target Planner</a></div>
+    </div>
+  </main>
+  <footer>LocalKit — Privacy-First Offline Web Utilities · Built by JTE STORES LIMITED · Zero uploads, zero tracking.</footer>
+</body>
+</html>

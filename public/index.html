@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LocalKit — 60 Free Private Offline Browser Tools (Zero Uploads)</title>
+  <meta name="description" content="60 free offline browser tools: e-commerce fee calculators, tax estimators, image converters, CSV/JSON cleaners & invoice generators. Zero uploads.">
+  <style>
+:root{--bg:#0b1020;--card:#131a2e;--ink:#f1f5f9;--muted:#94a3b8;--accent:#14b8a6;--accent2:#f59e0b;--border:#24304d;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-weight:800;font-size:18px;letter-spacing:.3px;color:#fff}.badge{font-size:12px;background:#0f2930;color:#5eead4;border:1px solid #115e59;padding:3px 9px;border-radius:999px}
+main{max-width:1020px;margin:28px auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}
+h1{margin:0 0 8px;font-size:28px;line-height:1.2}p.lead{margin:0 0 18px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#0b1224;color:#fff;font-size:14px}
+textarea{min-height:130px;font-family:ui-monospace,Consolas,monospace}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;border:none;font-weight:700;cursor:pointer;font-size:14px}
+.btn-primary{background:var(--accent);color:#042f2e}.btn-pro{background:var(--accent2);color:#1f1300}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.kpi{background:#0b1224;border:1px solid var(--border);border-radius:10px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}.kpi strong{font-size:20px;color:#5eead4}
+.pro-bar{margin-top:18px;padding:14px;border-radius:10px;border:1px dashed var(--accent2);background:rgba(245,158,11,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal{background:var(--card);border:1px solid var(--accent2);border-radius:14px;max-width:460px;width:100%;padding:22px}
+footer{max-width:1020px;margin:24px auto 40px;padding:16px 18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.pill{display:block;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#0b1224;color:#e2e8f0;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:#0b1224;color:#cbd5e1;font-size:13px;cursor:pointer}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "LocalKit \u2014 60 Free Private Offline Browser Tools", "description": "60 free client-side browser utilities: fee calculators, tax estimators, offline image converters, CSV/JSON cleaners & VAT invoice generators."}</script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">LocalKit</a>
+    <span class="badge">60 Free Offline Tools · Zero Uploads</span>
+  </header>
+  <main>
+    <div class="card">
+      <h1>60 Private Browser Tools That Never Upload Your Files</h1>
+      <p class="lead">Instant e-commerce fee calculators, global tax estimators, offline image compressors/converters, CSV/JSON cleaners, and printable invoice generators — running 100% locally in your browser.</p>
+      <div class="tabs">
+        <button class="tab" onclick="flt('all')">All (60)</button>
+        <button class="tab" onclick="flt('calculator')">Fee &amp; Margin (12)</button>
+        <button class="tab" onclick="flt('tax')">Tax &amp; Rate (12)</button>
+        <button class="tab" onclick="flt('image')">Image &amp; Media (12)</button>
+        <button class="tab" onclick="flt('data')">CSV / JSON / SEO (12)</button>
+        <button class="tab" onclick="flt('invoice')">Invoices &amp; Quotes (12)</button>
+      </div>
+      <div id="toolGrid" class="links-grid"><a class="pill" data-cluster="calculator" href="./shopify-uk-fee-profit-calculator.html">Shopify UK Fee, VAT & Profit Calculator</a>
+<a class="pill" data-cluster="calculator" href="./shopify-us-fee-profit-calculator.html">Shopify US Fee & Profit Margin Calculator</a>
+<a class="pill" data-cluster="calculator" href="./etsy-uk-fee-profit-calculator.html">Etsy UK Seller Fee & Profit Calculator</a>
+<a class="pill" data-cluster="calculator" href="./etsy-us-fee-profit-calculator.html">Etsy US Seller Fee & Net Profit Calculator</a>
+<a class="pill" data-cluster="calculator" href="./tiktok-shop-uk-profit-calculator.html">TikTok Shop UK Fee & Affiliate Margin Calculator</a>
+<a class="pill" data-cluster="calculator" href="./tiktok-shop-us-profit-calculator.html">TikTok Shop US Commission & Profit Calculator</a>
+<a class="pill" data-cluster="calculator" href="./gumroad-fee-profit-calculator.html">Gumroad Fee & Net Payout Calculator</a>
+<a class="pill" data-cluster="calculator" href="./payhip-fee-profit-calculator.html">Payhip Free-Plan Fee & Profit Calculator</a>
+<a class="pill" data-cluster="calculator" href="./amazon-kdp-royalty-profit-calculator.html">Amazon KDP Royalty & Unit Profit Calculator</a>
+<a class="pill" data-cluster="calculator" href="./ebay-uk-seller-fee-calculator.html">eBay UK Business Fee & Margin Calculator</a>
+<a class="pill" data-cluster="calculator" href="./stripe-uk-card-fee-calculator.html">Stripe UK Processing Fee & Net Payout Calculator</a>
+<a class="pill" data-cluster="calculator" href="./paypal-uk-merchant-fee-calculator.html">PayPal UK Merchant Fee & Net Payout Calculator</a>
+<a class="pill" data-cluster="tax" href="./uk-sole-trader-tax-nic-calculator.html">UK Sole Trader Income Tax & Reserve Calculator</a>
+<a class="pill" data-cluster="tax" href="./uk-vat-add-remove-calculator.html">UK 20% VAT Add / Remove Calculator</a>
+<a class="pill" data-cluster="tax" href="./uk-freelance-day-rate-calculator.html">UK Freelance Day Rate & Take-Home Calculator</a>
+<a class="pill" data-cluster="tax" href="./us-freelance-1099-tax-calculator.html">US 1099 Freelance Tax & Quarterly Set-Aside Calculator</a>
+<a class="pill" data-cluster="tax" href="./canada-freelance-tax-rate-calculator.html">Canada Self-Employed Tax & Take-Home Estimator</a>
+<a class="pill" data-cluster="tax" href="./australia-sole-trader-tax-calculator.html">Australia Sole Trader Tax Reserve Calculator</a>
+<a class="pill" data-cluster="tax" href="./ireland-sole-trader-tax-calculator.html">Ireland Self-Employed Tax Reserve Calculator</a>
+<a class="pill" data-cluster="tax" href="./germany-freelancer-tax-calculator.html">Germany Freelancer Tax & Net Take-Home Estimator</a>
+<a class="pill" data-cluster="calculator" href="./break-even-roas-ad-calculator.html">Break-Even ROAS & E-Commerce Margin Calculator</a>
+<a class="pill" data-cluster="calculator" href="./saas-mrr-arr-growth-calculator.html">Micro-SaaS MRR & Net Subscription Profit Calculator</a>
+<a class="pill" data-cluster="tax" href="./hourly-to-annual-salary-calculator-uk.html">UK Annual Income & Tax Reserve Calculator</a>
+<a class="pill" data-cluster="calculator" href="./digital-product-100k-sales-planner.html">Digital Product Volume & Net Profit Target Planner</a>
+<a class="pill" data-cluster="image" href="./compress-image-offline-browser.html">Private Offline Image Compressor (Zero Uploads)</a>
+<a class="pill" data-cluster="image" href="./png-to-webp-converter-offline.html">Offline PNG to WebP Converter (Client-Side)</a>
+<a class="pill" data-cluster="image" href="./jpg-to-webp-converter-offline.html">Offline JPG to WebP Image Converter</a>
+<a class="pill" data-cluster="image" href="./webp-to-png-converter-offline.html">Offline WebP to PNG Converter (Zero Upload)</a>
+<a class="pill" data-cluster="image" href="./webp-to-jpg-converter-offline.html">Offline WebP to JPG Converter</a>
+<a class="pill" data-cluster="image" href="./resize-image-1080x1080-shopify-square.html">1080×1080 Square Product Image Resizer (Offline)</a>
+<a class="pill" data-cluster="image" href="./resize-image-1080x1920-tiktok-reels.html">1080×1920 Vertical Reel Cover Resizer (Offline)</a>
+<a class="pill" data-cluster="image" href="./resize-image-1200x628-og-social-card.html">1200×628 OpenGraph & Link Preview Resizer</a>
+<a class="pill" data-cluster="image" href="./resize-image-1000x1500-pinterest-pin.html">1000×1500 Pinterest 2:3 Pin Resizer (Offline)</a>
+<a class="pill" data-cluster="image" href="./favicon-512x512-app-icon-resizer.html">512×512 Play Store & PWA Icon Resizer</a>
+<a class="pill" data-cluster="image" href="./youtube-thumbnail-1280x720-resizer.html">1280×720 YouTube Thumbnail Optimizer (Offline)</a>
+<a class="pill" data-cluster="image" href="./etsy-listing-2000x2000-image-resizer.html">2000×2000 Etsy & Marketplace Photo Resizer</a>
+<a class="pill" data-cluster="data" href="./csv-to-json-converter-offline.html">Offline CSV to JSON Converter (Zero Server Upload)</a>
+<a class="pill" data-cluster="data" href="./json-to-csv-converter-offline.html">Offline JSON Array to CSV Converter</a>
+<a class="pill" data-cluster="data" href="./json-formatter-validator-offline.html">Private Offline JSON Formatter & Validator</a>
+<a class="pill" data-cluster="data" href="./csv-deduplicator-cleaner-offline.html">Offline CSV & Email List Deduplicator</a>
+<a class="pill" data-cluster="data" href="./seo-slug-keyword-cleaner-offline.html">Bulk SEO URL Slug & Title-Length Auditor</a>
+<a class="pill" data-cluster="data" href="./utm-campaign-link-builder-offline.html">Offline UTM Campaign Link Builder</a>
+<a class="pill" data-cluster="data" href="./base64-encode-decode-offline.html">Private Offline Base64 Encoder</a>
+<a class="pill" data-cluster="data" href="./word-character-reading-time-counter.html">Word, Character & Reading-Time Counter</a>
+<a class="pill" data-cluster="data" href="./email-extractor-from-text-offline.html">Private Offline Email Address Extractor</a>
+<a class="pill" data-cluster="data" href="./markdown-to-html-converter-offline.html">Offline Markdown to HTML Converter</a>
+<a class="pill" data-cluster="data" href="./uuid-random-sku-generator-offline.html">Offline Product SKU & Unique ID Generator</a>
+<a class="pill" data-cluster="data" href="./uk-vat-number-format-checker-offline.html">Offline Business List & Tag Normalizer</a>
+<a class="pill" data-cluster="invoice" href="./uk-sole-trader-invoice-generator-offline.html">UK Sole Trader Invoice Generator (No Signup)</a>
+<a class="pill" data-cluster="invoice" href="./uk-vat-invoice-generator-20-percent.html">UK 20% VAT Invoice Generator (Offline)</a>
+<a class="pill" data-cluster="invoice" href="./us-llc-freelance-invoice-generator.html">US LLC & Independent Contractor Invoice Generator</a>
+<a class="pill" data-cluster="invoice" href="./freelance-designer-invoice-generator.html">Freelance Designer & Creator Invoice Generator</a>
+<a class="pill" data-cluster="invoice" href="./uk-tradesperson-quote-invoice-generator.html">UK Tradesperson Invoice & Quote Generator</a>
+<a class="pill" data-cluster="invoice" href="./ecommerce-wholesale-invoice-generator.html">Wholesale & B2B Commercial Invoice Generator</a>
+<a class="pill" data-cluster="invoice" href="./tutor-coaching-receipt-generator-uk.html">UK Tutor & Coaching Session Receipt Generator</a>
+<a class="pill" data-cluster="invoice" href="./uk-landlord-rent-receipt-generator.html">UK Landlord Monthly Rent Receipt Generator</a>
+<a class="pill" data-cluster="invoice" href="./agency-retainer-invoice-generator.html">Marketing & Web Agency Retainer Invoice Generator</a>
+<a class="pill" data-cluster="invoice" href="./photography-event-invoice-generator.html">Photography & Event Deposit Invoice Generator</a>
+<a class="pill" data-cluster="invoice" href="./uk-credit-note-generator-offline.html">UK VAT Credit Note Generator (Print PDF)</a>
+<a class="pill" data-cluster="invoice" href="./simple-purchase-order-generator-offline.html">Instant Supplier Purchase Order (PO) Generator</a></div>
+      
+<div class="pro-bar">
+  <div><strong>Need Bulk / Batch Mode (50+ files, clean branded export &amp; offline 60-tool desktop vault)?</strong><br><span style="color:#cbd5e1;font-size:13px;">One-off £3.99 Impulse Unlock or £19.99 All-60-Tools Lifetime Vault · Zero subscription.</span></div>
+  <button class="btn btn-pro" onclick="document.getElementById('proModal').style.display='flex'">Unlock Pro (£3.99)</button>
+</div>
+<div id="proModal" class="modal-bg" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <h2 style="margin:0 0 8px;font-size:20px;">LocalKit Pro — Instant Offline Unlock</h2>
+    <p style="color:#cbd5e1;font-size:14px;margin:0 0 14px;">Keep 100% of your data private on your own machine with unlimited batch processing, watermark-free exports, and all 60+ offline tools.</p>
+    <ul style="margin:0 0 16px;padding-left:18px;font-size:14px;color:#e2e8f0;">
+      <li><strong>Single Tool Pro Pack:</strong> £3.99 one-off</li>
+      <li><strong>All-60-Tools Lifetime Vault:</strong> £19.99 one-off (lifetime offline ZIP + updates)</li>
+    </ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn btn-pro" href="https://jte-stores.co.uk/collections/digital-downloads" target="_blank" rel="noopener">Get Pro Pack (£3.99)</a>
+      <button class="btn" style="background:#1e293b;color:#fff" onclick="document.getElementById('proModal').style.display='none'">Continue Free</button>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </main>
+  <footer>LocalKit — Privacy-First Offline Web Utilities · Built by JTE STORES LIMITED · Sprint 2 pSEO Engine (60 live interactive pages).</footer>
+  <script>
+  function flt(c){
+    document.querySelectorAll('#toolGrid .pill').forEach(el=>{
+      el.style.display = (c==='all' || el.dataset.cluster===c) ? 'block' : 'none';
+    });
+  }
+  </script>
+</body>
+</html>
