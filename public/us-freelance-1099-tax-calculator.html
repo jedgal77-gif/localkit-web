@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>US Freelance 1099 Self-Employment Tax Estimator (Free)</title>
+  <meta name="description" content="Estimate US self-employment and federal tax reserves on freelance income locally in your browser with zero account required.">
+  <style>
+:root{--bg:#0b1020;--card:#131a2e;--ink:#f1f5f9;--muted:#94a3b8;--accent:#14b8a6;--accent2:#f59e0b;--border:#24304d;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-weight:800;font-size:18px;letter-spacing:.3px;color:#fff}.badge{font-size:12px;background:#0f2930;color:#5eead4;border:1px solid #115e59;padding:3px 9px;border-radius:999px}
+main{max-width:1020px;margin:28px auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}
+h1{margin:0 0 8px;font-size:28px;line-height:1.2}p.lead{margin:0 0 18px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#0b1224;color:#fff;font-size:14px}
+textarea{min-height:130px;font-family:ui-monospace,Consolas,monospace}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;border:none;font-weight:700;cursor:pointer;font-size:14px}
+.btn-primary{background:var(--accent);color:#042f2e}.btn-pro{background:var(--accent2);color:#1f1300}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+.kpi{background:#0b1224;border:1px solid var(--border);border-radius:10px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}.kpi strong{font-size:20px;color:#5eead4}
+.pro-bar{margin-top:18px;padding:14px;border-radius:10px;border:1px dashed var(--accent2);background:rgba(245,158,11,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal{background:var(--card);border:1px solid var(--accent2);border-radius:14px;max-width:460px;width:100%;padding:22px}
+footer{max-width:1020px;margin:24px auto 40px;padding:16px 18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.pill{display:block;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#0b1224;color:#e2e8f0;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:#0b1224;color:#cbd5e1;font-size:13px;cursor:pointer}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "US 1099 Freelance Tax & Quarterly Set-Aside Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Web Browser (Offline Client-Side)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "description": "Estimate US self-employment and federal tax reserves on freelance income locally in your browser with zero account required."}</script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">LocalKit</a>
+    <span class="badge">60+ Private Client-Side Tools · Zero File Uploads</span>
+  </header>
+  <main>
+    <div class="card">
+      <h1>US 1099 Freelance Tax & Quarterly Set-Aside Calculator</h1>
+      <p class="lead">Estimate US self-employment and federal tax reserves on freelance income locally in your browser with zero account required.</p>
+      
+<div class="grid">
+  <div><label>Annual Gross Revenue ($)</label><input id="gross" type="number" step="100" value="55000" oninput="calcTax()"></div>
+  <div><label>Allowable Expenses ($)</label><input id="exp" type="number" step="100" value="8000" oninput="calcTax()"></div>
+  <div><label>Tax-Free Allowance ($)</label><input id="allow" type="number" step="100" value="14600" oninput="calcTax()"></div>
+  <div><label>Effective Tax + Social Rate (%)</label><input id="rate" type="number" step="0.5" value="28.0" oninput="calcTax()"></div>
+</div>
+<div class="kpis">
+  <div class="kpi"><small>Taxable Profit</small><strong id="tProf">$0</strong></div>
+  <div class="kpi"><small>Est. Annual Tax Reserve</small><strong id="tTax">$0</strong></div>
+  <div class="kpi"><small>Monthly Tax Set-Aside</small><strong id="tMon">$0</strong></div>
+  <div class="kpi"><small>Est. Monthly Net Take-Home</small><strong id="tNet">$0</strong></div>
+</div>
+<script>
+function calcTax(){
+  const g=+document.getElementById('gross').value||0, e=+document.getElementById('exp').value||0;
+  const a=+document.getElementById('allow').value||0, r=+document.getElementById('rate').value||0;
+  const profit=Math.max(0,g-e), taxable=Math.max(0,profit-a), tax=taxable*(r/100), net=profit-tax;
+  document.getElementById('tProf').textContent='$'+profit.toLocaleString('en-GB',{maximumFractionDigits:0});
+  document.getElementById('tTax').textContent='$'+tax.toLocaleString('en-GB',{maximumFractionDigits:0});
+  document.getElementById('tMon').textContent='$'+(tax/12).toLocaleString('en-GB',{maximumFractionDigits:0});
+  document.getElementById('tNet').textContent='$'+(net/12).toLocaleString('en-GB',{maximumFractionDigits:0});
+}
+calcTax();
+</script>
+
+      
+<div class="pro-bar">
+  <div><strong>Need Bulk / Batch Mode (50+ files, clean branded export &amp; offline 60-tool desktop vault)?</strong><br><span style="color:#cbd5e1;font-size:13px;">One-off £3.99 Impulse Unlock or £19.99 All-60-Tools Lifetime Vault · Zero subscription.</span></div>
+  <button class="btn btn-pro" onclick="document.getElementById('proModal').style.display='flex'">Unlock Pro (£3.99)</button>
+</div>
+<div id="proModal" class="modal-bg" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <h2 style="margin:0 0 8px;font-size:20px;">LocalKit Pro — Instant Offline Unlock</h2>
+    <p style="color:#cbd5e1;font-size:14px;margin:0 0 14px;">Keep 100% of your data private on your own machine with unlimited batch processing, watermark-free exports, and all 60+ offline tools.</p>
+    <ul style="margin:0 0 16px;padding-left:18px;font-size:14px;color:#e2e8f0;">
+      <li><strong>Single Tool Pro Pack:</strong> £3.99 one-off</li>
+      <li><strong>All-60-Tools Lifetime Vault:</strong> £19.99 one-off (lifetime offline ZIP + updates)</li>
+    </ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a class="btn btn-pro" href="https://jte-stores.co.uk/collections/digital-downloads" target="_blank" rel="noopener">Get Pro Pack (£3.99)</a>
+      <button class="btn" style="background:#1e293b;color:#fff" onclick="document.getElementById('proModal').style.display='none'">Continue Free</button>
+    </div>
+  </div>
+</div>
+
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 12px;font-size:18px;">Related Offline Tools</h2>
+      <div class="links-grid"><a class="pill" href="./uk-sole-trader-tax-nic-calculator.html">UK Sole Trader Income Tax & Reserve Calculator</a>
+<a class="pill" href="./uk-vat-add-remove-calculator.html">UK 20% VAT Add / Remove Calculator</a>
+<a class="pill" href="./uk-freelance-day-rate-calculator.html">UK Freelance Day Rate & Take-Home Calculator</a>
+<a class="pill" href="./canada-freelance-tax-rate-calculator.html">Canada Self-Employed Tax & Take-Home Estimator</a>
+<a class="pill" href="./australia-sole-trader-tax-calculator.html">Australia Sole Trader Tax Reserve Calculator</a>
+<a class="pill" href="./ireland-sole-trader-tax-calculator.html">Ireland Self-Employed Tax Reserve Calculator</a>
+<a class="pill" href="./germany-freelancer-tax-calculator.html">Germany Freelancer Tax & Net Take-Home Estimator</a>
+<a class="pill" href="./hourly-to-annual-salary-calculator-uk.html">UK Annual Income & Tax Reserve Calculator</a></div>
+    </div>
+  </main>
+  <footer>LocalKit — Privacy-First Offline Web Utilities · Built by JTE STORES LIMITED · Zero uploads, zero tracking.</footer>
+</body>
+</html>
